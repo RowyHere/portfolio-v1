@@ -1,0 +1,39 @@
+{
+  "portfolio": {
+    "personalInfo": {
+      "name": "Rowy",
+      "title": "Full Stack Developer & UI/UX Designer",
+      "bio": "It collects data via lanyard, please log in to the lanyard discord server.",
+      "aboutDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+      "contactEmail": "contact@rowycik.me",
+      "discordId": "enter a discord id"
+    },
+    "loveMedia": {
+      "memories": [],
+      "photos": []
+    },
+    "projects": [],
+    "skills": {
+      "Frontend": ["HTML", "CSS", "JavaScript", "React"],
+      "Backend": ["Node.JS", "Python", "PHP"],
+      "Database": ["MySQL", "MongoDB"],
+      "Design": ["Figma", "Photoshop"]
+    },
+    "socialLinks": {
+      "github": "https://github.com/RowyHere",
+      "spotify": "https://open.spotify.com/user/31zs2vzlyzsc37avl5b5cubrfgt4?si=896ccfcca0414da0",
+      "instagram": "https://instagram.com/rowycik"
+    },
+    "settings": {
+      "theme": "dark",
+      "particlesEnabled": true,
+      "discordEnabled": true,
+      "spotifyEnabled": true,
+      "adminPassword": "loveyou",
+      "birthday": {
+        "day": 1,
+        "month": 1
+      }
+    }
+  }
+}

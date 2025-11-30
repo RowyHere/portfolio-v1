@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Loading...</title>
+    <link rel="icon" type="image/png" href="" id="favicon">
+    <link rel="apple-touch-icon" href="" id="apple-touch-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-primary: #0a0a0b;
+            --bg-secondary: #1a1a1e;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a8;
+            --accent: #646cff;
+            --accent-hover: #5856eb;
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            --spotify-green: #1DB954;
+            --discord-blue: #5865F2;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "SF Pro Display", Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a0a0b 0%, #1a1a1e 50%, #0a0a0b 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Enhanced background effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(100, 108, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(29, 185, 84, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 40% 90%, rgba(88, 101, 242, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        /* Particle effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(100, 108, 255, 0.3);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 1; }
+        }
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 30px 100px;
+            min-height: 100vh;
+        }
+        /* Hero section */
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #646cff 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+        .hero-subtitle {
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        .hero-bio {
+            max-width: 700px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 50px;
+            font-size: 1.15rem;
+        }
+        /* Enhanced presence cards */
+        .presence-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+            max-width: 800px;
+            width: 100%;
+        }
+        .presence-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .presence-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        .presence-card:hover::before {
+            left: 100%;
+        }
+        .presence-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow);
+            border-color: var(--accent);
+        }
+        .discord-card:hover {
+            box-shadow: 0 25px 50px rgba(88, 101, 242, 0.3);
+        }
+        .spotify-card:hover {
+            box-shadow: 0 25px 50px rgba(29, 185, 84, 0.3);
+        }
+        /* Enhanced Discord avatar */
+        .discord-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--discord-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(88, 101, 242, 0.3);
+        }
+        .discord-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        /* Enhanced status indicators */
+        .discord-status {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 4px solid var(--bg-primary);
+            z-index: 2;
+        }
+        .discord-status.online {
+            background: #3ba55c;
+            box-shadow: 0 0 10px rgba(59, 165, 92, 0.5);
+        }
+        .discord-status.idle {
+            background: #faa61a;
+            box-shadow: 0 0 10px rgba(250, 166, 26, 0.5);
+        }
+        .discord-status.dnd {
+            background: #ed4245;
+            box-shadow: 0 0 10px rgba(237, 66, 69, 0.5);
+        }
+        .discord-status.offline {
+            background: #747f8d;
+        }
+        /* Spotify album art - Güncellenmiş ortalanmış logo stili */
+        .spotify-album-art {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            background: #000000; /* Siyah arka plan */
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(29, 185, 84, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .spotify-album-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        /* Spotify logo ortalanmış stil */
+        .spotify-album-art svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+            display: block;
+            margin: auto;
+        }
+        /* Enhanced Spotify animation */
+        .spotify-playing-icon {
+            position: absolute;
+            bottom: -3px;
+            right: -3px;
+            background: var(--spotify-green);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spotifyPulse 2s infinite;
+        }
+        @keyframes spotifyPulse {
+            0% { box-shadow: 0 0 0 0 rgba(29, 185, 84, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(29, 185, 84, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(29, 185, 84, 0); }
+        }
+        .spotify-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 14px;
+        }
+        .spotify-bar {
+            width: 3px;
+            background: white;
+            border-radius: 2px;
+            animation: soundWave 0.6s infinite ease-in-out;
+        }
+        .spotify-bar:nth-child(1) { animation-delay: 0s; }
+        .spotify-bar:nth-child(2) { animation-delay: 0.15s; }
+        .spotify-bar:nth-child(3) { animation-delay: 0.3s; }
+        @keyframes soundWave {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        /* Info areas */
+        .presence-info {
+            flex: 1;
+            text-align: left;
+        }
+        .presence-username {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .presence-activity {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .custom-status {
+            color: var(--text-primary) !important;
+            font-style: italic;
+        }
+        /* Düzeltilmiş Spotify now playing stili */
+        .spotify-now-playing {
+            color: var(--spotify-green);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            line-height: 1;
+        }
+        
+        /* Spotify logo'su için özel stil */
+        .spotify-now-playing svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            display: inline-block;
+        }
+        
+        .spotify-track {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .spotify-artist {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        /* Page contents */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+            text-align: center;
+        }
+        .page-content.active {
+            display: block;
+        }
+        .page-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        /* Projects grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: left;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.6s;
+        }
+        .project-card:hover::before {
+            left: 100%;
+        }
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow);
+            border-color: var(--accent);
+        }
+        .project-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+        .project-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        .tech-tag {
+            background: rgba(100, 108, 255, 0.1);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(100, 108, 255, 0.2);
+        }
+        /* About page */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .about-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+        .skills-section {
+            margin-top: 50px;
+        }
+        .skills-title {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .skill-category {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+        .skill-category h4 {
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        .skill-list {
+            list-style: none;
+            color: var(--text-secondary);
+        }
+        .skill-list li {
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+        .skill-list li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+        /* Contact form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(100, 108, 255, 0.1);
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(100, 108, 255, 0.4);
+        }
+        /* Küçültülmüş dock */
+        .dock-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+        .dock {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 10px;
+            display: flex;
+            gap: 10px;
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        .dock-item {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            color: var(--text-primary);
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .dock-item:hover {
+            transform: translateY(-6px) scale(1.12);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+        }
+        .dock-item.active {
+            background: rgba(100, 108, 255, 0.15);
+            border-color: var(--accent);
+        }
+        .dock-item.active::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+        }
+        .dock-item svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+            opacity: 0.85;
+            transition: all 0.3s ease;
+        }
+        .dock-item:hover svg {
+            opacity: 1;
+            transform: scale(1.08);
+        }
+        /* Admin icon special style */
+        .admin-dock-item {
+            opacity: 0.5;
+        }
+        .admin-dock-item:hover {
+            opacity: 1;
+            background: rgba(255, 165, 0, 0.08) !important;
+            border-color: rgba(255, 165, 0, 0.25) !important;
+        }
+        /* Tooltip */
+        .tooltip {
+            position: absolute;
+            bottom: 55px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .dock-item:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(-3px);
+        }
+        .dock-separator {
+            width: 1px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 1px;
+            margin: 0 5px;
+            align-self: center;
+        }
+        /* Admin Modal Styles */
+        .admin-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn 0.3s ease-out;
+        }
+        .admin-modal-overlay.active {
+            display: flex;
+        }
+        .admin-modal {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: scaleIn 0.3s ease-out;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .admin-modal h3 {
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .admin-modal p {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .admin-password-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        .admin-password-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(100, 108, 255, 0.1);
+        }
+        .admin-password-input.error {
+            border-color: #ff4757;
+            box-shadow: 0 0 20px rgba(255, 71, 87, 0.2);
+        }
+        .admin-modal-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .admin-btn {
+            flex: 1;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .admin-btn-login {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: white;
+        }
+        .admin-btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(100, 108, 255, 0.3);
+        }
+        .admin-btn-cancel {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            border: 1px solid var(--glass-border);
+        }
+        .admin-btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--text-primary);
+        }
+        .admin-error-message {
+            color: #ff4757;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Loading states */
+        .loading {
+            opacity: 0.7;
+            position: relative;
+        }
+        .loading::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 60px 20px 90px;
+            }
+            .dock {
+                gap: 8px;
+                padding: 8px;
+            }
+            .dock-item {
+                width: 38px;
+                height: 38px;
+            }
+            .dock-item svg {
+                width: 20px;
+                height: 20px;
+            }
+            .presence-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            .dock-separator {
+                margin: 0 4px;
+                height: 28px;
+            }
+            .hero-title {
+                letter-spacing: -1px;
+            }
+            .admin-modal {
+                padding: 30px 25px;
+            }
+        }
+        @media (max-width: 480px) {
+            .presence-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .presence-info {
+                text-align: center;
+            }
+            .dock-item {
+                width: 36px;
+                height: 36px;
+            }
+            .dock-item svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="particles"></div>
+    <!-- Admin Login Modal -->
+    <div class="admin-modal-overlay" id="adminModalOverlay">
+        <div class="admin-modal">
+            <h3>Admin Panel</h3>
+            <p>Enter the admin password to access the control panel</p>
+            <input
+                type="password"
+                class="admin-password-input"
+                id="adminPasswordInput"
+                placeholder="Enter password..."
+                autocomplete="off"
+            >
+            <div class="admin-error-message" id="adminErrorMessage">Incorrect password. Please try again.</div>
+            <div class="admin-modal-buttons">
+                <button class="admin-btn admin-btn-cancel" onclick="closeAdminModal()">Cancel</button>
+                <button class="admin-btn admin-btn-login" onclick="submitAdminLogin()">Login</button>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <!-- Home page -->
+        <div id="home" class="page-content active">
+            <div class="hero-section">
+                <h1 class="hero-title" id="hero-name">Portfolio Loading...</h1>
+                <p class="hero-subtitle" id="hero-title">Loading...</p>
+                <p class="hero-bio" id="hero-bio">Loading portfolio data...</p>
+                <div class="presence-container">
+                    <!-- Discord Card -->
+                    <div class="presence-card discord-card">
+                        <div class="discord-avatar" id="discord-avatar-container">
+                            <svg width="30" height="30" fill="white" viewBox="0 0 24 24">
+                                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418z"/>
+                            </svg>
+                            <div class="discord-status offline" id="discord-status"></div>
+                        </div>
+                        <div class="presence-info">
+                            <div class="presence-username">
+                                <span id="discord-username">Loading...</span>
+                                <span id="discord-discriminator"></span>
+                            </div>
+                            <div class="presence-activity" id="discord-activity">
+                                Connecting to Discord...
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Spotify Card - Logo düzeltildi -->
+                    <div class="presence-card spotify-card" id="spotify-card">
+                        <div class="spotify-album-art" id="spotify-album-container">
+                            <svg viewBox="0 0 24 24" width="30" height="30">
+                                <path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.434-5.305-1.76-8.786-.963-.335.077-.67-.133-.746-.468-.077-.335.132-.67.467-.746 3.808-.87 7.076-.496 9.713.88.289.18.386.563.21.857v.233zm1.178-2.616c-.225.367-.705.482-1.072.257-2.687-1.652-6.785-2.131-9.965-1.166-.413.127-.848-.104-.973-.517-.125-.413.103-.848.516-.973 3.632-1.102 8.147-.568 11.234 1.328.366.225.48.705.256 1.072l.004-.001zm.105-2.726C14.691 8.814 9.375 8.63 6.296 9.582c-.493.152-1.016-.124-1.168-.618-.153-.494.124-1.017.617-1.17 3.533-1.093 9.392-.883 13.102 1.55.445.29.575.888.285 1.333-.29.446-.888.576-1.333.286l.70-.875z"/>
+                            </svg>
+                            <div class="spotify-playing-icon" style="display: none;"">
+                                <div class="spotify-bars">
+                                    <div class="spotify-bar"></div>
+                                    <div class="spotify-bar"></div>
+                                    <div class="spotify-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="presence-info">
+                            <div class="spotify-now-playing">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.434-5.305-1.76-8.786-.963-.335.077-.67-.133-.746-.468-.077-.335.132-.67.467-.746 3.808-.87 7.076-.496 9.713.88.289.18.386.563.21.857v.233zm1.178-2.616c-.225.367-.705.482-1.072.257-2.687-1.652-6.785-2.131-9.965-1.166-.413.127-.848-.104-.973-.517-.125-.413.103-.848.516-.973 3.632-1.102 8.147-.568 11.234 1.328.366.225.48.705.256 1.072l.004-.001zm.105-2.726C14.691 8.814 9.375 8.63 6.296 9.582c-.493.152-1.016-.124-1.168-.618-.153-.494.124-1.017.617-1.17 3.533-1.093 9.392-.883 13.102 1.55.445.29.575.888.285 1.333-.29.446-.888.576-1.333.286l.70-.875z"/>
+                                </svg>
+                                <span id="spotify-status">Not Playing</span>
+                            </div>
+                            <div class="spotify-track" id="spotify-track">No track playing</div>
+                            <div class="spotify-artist" id="spotify-artist">Open Spotify to see what's playing</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- About page -->
+        <div id="about" class="page-content">
+            <h2 class="page-title">About Me</h2>
+            <div class="about-content">
+                <p class="about-description" id="about-description">
+                    Loading about information...
+                </p>
+                <div class="skills-section">
+                    <h3 class="skills-title">Skills</h3>
+                    <div class="skills-grid" id="skills-container">
+                        <!-- Skills will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Projects page -->
+        <div id="projects" class="page-content">
+            <h2 class="page-title">Projects</h2>
+            <div class="projects-grid" id="projects-container">
+                <!-- Projects will be loaded here -->
+            </div>
+        </div>
+        <!-- Contact page -->
+        <div id="contact" class="page-content">
+            <h2 class="page-title">Contact</h2>
+            <div class="contact-form">
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="contact-name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="contact-email-input" placeholder="email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="contact-message" rows="5" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- Dock -->
+    <div class="dock-container">
+        <div class="dock">
+            <a href="#" class="dock-item active" onclick="showPage('home', this)">
+                <span class="tooltip">Home</span>
+                <svg viewBox="0 0 24 24">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+            </a>
+            <a href="#" class="dock-item" onclick="showPage('about', this)">
+                <span class="tooltip">About Me</span>
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </a>
+            <a href="#" class="dock-item" onclick="showPage('projects', this)">
+                <span class="tooltip">Projects</span>
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>
+                </svg>
+            </a>
+            <div class="dock-separator"></div>
+            <a href="#" id="github-link" target="_blank" class="dock-item">
+                <span class="tooltip">GitHub</span>
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 7.197c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+                </svg>
+            </a>
+            <a href="#" id="spotify-link" target="_blank" class="dock-item">
+                <span class="tooltip">Spotify</span>
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.434-5.305-1.76-8.786-.963-.335.077-.67-.133-.746-.468-.077-.335.132-.67.467-.746 3.808-.87 7.076-.496 9.713.88.289.18.386.563.21.857v.233zm1.178-2.616c-.225.367-.705.482-1.072.257-2.687-1.652-6.785-2.131-9.965-1.166-.413.127-.848-.104-.973-.517-.125-.413.103-.848.516-.973 3.632-1.102 8.147-.568 11.234 1.328.366.225.48.705.256 1.072l.004-.001zm.105-2.726C14.691 8.814 9.375 8.63 6.296 9.582c-.493.152-1.016-.124-1.168-.618-.153-.494.124-1.017.617-1.17 3.533-1.093 9.392-.883 13.102 1.55.445.29.575.888.285 1.333-.29.446-.888.576-1.333.286l.70-.875z"/>
+                </svg>
+            </a>
+            <a href="#" id="instagram-link" target="_blank" class="dock-item">
+                <span class="tooltip">Instagram</span>
+                <svg viewBox="0 0 16 16">
+                    <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+                </svg>
+            </a>
+            <a href="#" class="dock-item" onclick="showPage('contact', this)">
+                <span class="tooltip">Contact</span>
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+            </a>
+            <div class="dock-separator"></div>
+            <!-- Admin panel dock item -->
+            <a href="#" class="dock-item admin-dock-item" onclick="openAdminModal()">
+                <span class="tooltip">Admin Panel</span>
+                <svg viewBox="0 0 16 16">
+                    <path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4m9.886-3.54c.18-.613 1.048-.613 1.229 0l.043.148a.64.64 0 0 0 .921.382l.136-.074c.561-.306 1.175.308.87.869l-.075.136a.64.64 0 0 0 .382.92l.149.045c.612.18.612 1.048 0 1.229l-.15.043a.64.64 0 0 0-.38.921l.074.136c.305.561-.309 1.175-.87.87l-.136-.075a.64.64 0 0 0-.92.382l-.045.149c-.18.612-1.048.612-1.229 0l-.043-.15a.64.64 0 0 0-.921-.38l-.136.074c-.561.305-1.175-.309-.87-.87l.075-.136a.64.64 0 0 0-.382-.92l-.148-.045c-.613-.18-.613-1.048 0-1.229l.148-.043a.64.64 0 0 0 .382-.921l-.074-.136c-.306-.561.308-1.175.869-.87l.136.075a.64.64 0 0 0 .92-.382zM14 12.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+    <script>
+        // Admin Modal Functions
+        function openAdminModal() {
+            const modal = document.getElementById('adminModalOverlay');
+            const passwordInput = document.getElementById('adminPasswordInput');
+            const errorMessage = document.getElementById('adminErrorMessage');
+            modal.classList.add('active');
+            passwordInput.value = '';
+            passwordInput.classList.remove('error');
+            errorMessage.style.display = 'none';
+            // Focus on input after modal opens
+            setTimeout(() => {
+                passwordInput.focus();
+            }, 300);
+            // Listen for Enter key
+            passwordInput.onkeypress = function(e) {
+                if (e.key === 'Enter') {
+                    submitAdminLogin();
+                }
+            };
+        }
+        function closeAdminModal() {
+            const modal = document.getElementById('adminModalOverlay');
+            modal.classList.remove('active');
+        }
+        function submitAdminLogin() {
+            const passwordInput = document.getElementById('adminPasswordInput');
+            const errorMessage = document.getElementById('adminErrorMessage');
+            const password = passwordInput.value;
+            
+            // Get admin password from the app instance
+            const adminPassword = portfolioApp ? portfolioApp.getAdminPassword() : '1908';
+            
+            if (password === adminPassword) {
+                closeAdminModal();
+                // Portfolio'dan giriş yapıldığını işaretle
+                sessionStorage.setItem('adminAuthenticated', 'true');
+                sessionStorage.setItem('authTimestamp', Date.now());
+                window.location.href = 'admin';
+            } else {
+                passwordInput.classList.add('error');
+                errorMessage.style.display = 'block';
+                passwordInput.value = '';
+                // Remove error styling after 3 seconds
+                setTimeout(() => {
+                    passwordInput.classList.remove('error');
+                    errorMessage.style.display = 'none';
+                }, 3000);
+            }
+        }
+        // Close modal when clicking outside of it
+        document.getElementById('adminModalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAdminModal();
+            }
+        });
+        // Page navigation function
+        function showPage(pageId, element) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            // Update dock item active state
+            const dockItems = document.querySelectorAll('.dock-item');
+            dockItems.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeAdminModal();
+            }
+        });
+        // Initialize particles on load
+        window.addEventListener('load', function() {
+            createParticles();
+        });
+        function createParticles() {
+            const particlesContainer = document.querySelector('.particles');
+            const particleCount = 50;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>

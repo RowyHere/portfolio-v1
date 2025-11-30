@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story 💕</title>
+    <link rel="icon" type="image/png" href="" id="favicon">
+    <link rel="apple-touch-icon" href="" id="apple-touch-icon">
+    <link rel="stylesheet" href="love-website/style.css">
+</head>
+<body>
+    <div class="particles"></div>
+    
+    <!-- Password Modal -->
+    <div class="password-modal-overlay" id="passwordModal">
+        <div class="password-modal">
+            <h2>💕 Özel Erişim 💕</h2>
+            <p>Sadece senin bileceğin o şifreyi gir. </p>
+            <input 
+                type="password" 
+                id="passwordInput" 
+                class="password-input"
+                placeholder="Şifre..."
+                autocomplete="off"
+            >
+            <div class="password-error" id="passwordError">Yanlış şifre!</div>
+            <button class="password-btn" onclick="checkPassword()">Giriş</button>
+        </div>
+    </div>
+    
+    <!-- Main Content (Hidden by default) -->
+    <div id="mainContent" style="display: none;">
+    
+    <!-- Header -->
+    <header class="header">
+        <h1 class="main-title">Senin için</h1>
+        <p class="subtitle">Every moment with you is special ❤️</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <button class="nav-btn active" onclick="showSection('memories')">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+                <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            Anılarımız
+        </button>
+        <button class="nav-btn" onclick="showSection('photos')">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+                <path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+            </svg>
+            Fotoğraflarımız
+        </button>
+    </nav>
+
+    <!-- Memories Section -->
+    <section id="memories-section" class="content-section active">
+        <div class="section-header">
+            <h2>💖 Değerli Anılarımız 💖</h2>
+            <p>Her anımız bir hazine...</p>
+        </div>
+        <div id="memories-gallery" class="gallery">
+            <!-- Dinamik içerik -->
+        </div>
+    </section>
+
+    <!-- Photos Section -->
+    <section id="photos-section" class="content-section">
+        <div class="section-header">
+            <h2>📸 Fotoğraflarımız 📸</h2>
+            <p>Birlikte yaşadığımız güzel anlar...</p>
+        </div>
+        <div id="photos-gallery" class="gallery">
+            <!-- Dinamik içerik -->
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <!-- Background Blur Layer -->
+        <div class="lightbox-backdrop"></div>
+        
+        <!-- Navigation -->
+        <button class="lightbox-close" onclick="closeLightbox()">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+            </svg>
+        </button>
+        <button class="lightbox-prev" onclick="navigateLightbox(-1)">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="white">
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+            </svg>
+        </button>
+        <button class="lightbox-next" onclick="navigateLightbox(1)">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="white">
+                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+            </svg>
+        </button>
+        
+        <!-- Main Content Container -->
+        <div class="lightbox-container">
+            <!-- Media Display -->
+            <div class="lightbox-media-wrapper">
+                <div class="lightbox-media">
+                    <img id="lightbox-img" src="" alt="">
+                    <video id="lightbox-video" controls style="display: none;">
+                        <source src="" type="video/mp4">
+                    </video>
+                </div>
+                
+                <!-- Media Info Overlay -->
+                <div class="lightbox-info-panel">
+                    <!-- Header Section -->
+                    <div class="lightbox-header">
+                        <div class="lightbox-title-section">
+                            <h2 id="lightbox-title" class="lightbox-title"></h2>
+                            <div id="lightbox-favorite-badge" class="lightbox-favorite-badge" style="display: none;">
+                                ⭐ Favori
+                            </div>
+                        </div>
+                        <div id="lightbox-meta" class="lightbox-meta">
+                            <span id="lightbox-date" class="lightbox-date"></span>
+                            <span id="lightbox-counter" class="lightbox-counter"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Tags Section -->
+                    <div id="lightbox-tags" class="lightbox-tags-section"></div>
+                    
+                    <!-- Description Section -->
+                    <div id="lightbox-description" class="lightbox-description-section"></div>
+                    
+                    <!-- Special Message Section -->
+                    <div id="lightbox-message" class="lightbox-message-section"></div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="lightbox-actions">
+                        <button class="lightbox-action-btn" onclick="downloadMedia()">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                <path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2z"/>
+                            </svg>
+                            İndir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Indicator -->
+        <div class="lightbox-progress" id="lightbox-progress"></div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Yükleniyor...</p>
+    </div>
+    
+    <!-- Birthday Countdown Section -->
+    <section id="birthdayFooter" class="birthday-footer" style="display: none;">
+        <div class="birthday-container">
+            <h3>💖 Doğum Gününe Kalan Süre 💖</h3>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">0</span>
+                    <span class="countdown-label">Gün</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">0</span>
+                    <span class="countdown-label">Saat</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">0</span>
+                    <span class="countdown-label">Dakika</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">0</span>
+                    <span class="countdown-label">Saniye</span>
+                </div>
+            </div>
+            <p class="birthday-message" id="birthdayMessage"></p>
+        </div>
+        <div class="compliment-container">
+            <p class="compliment-text" id="complimentText">🍓</p>
+        </div>
+    </section>
+    
+    </div> <!-- End Main Content -->
+
+    <script src="love-website/script.js"></script>
+</body>
+</html>
+

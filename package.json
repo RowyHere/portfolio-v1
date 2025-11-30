@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-backend",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "concurrently \"json-server --watch db.json --port 3001 --host 0.0.0.0\" \"http-server . -p 80 -a 0.0.0.0\" \"node love-website/server.js\"",
+    "portfolio": "concurrently \"json-server --watch db.json --port 3001 --host 0.0.0.0\" \"http-server . -p 80 -a 0.0.0.0\"",
+    "love": "node love-website/server.js"
+  },
+  "dependencies": {
+    "json-server": "^0.17.4"
+  }
+}
